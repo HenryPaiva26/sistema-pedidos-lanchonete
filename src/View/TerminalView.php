@@ -1,9 +1,11 @@
 <?php
+// src/View/TerminalView.php
 
+require_once __DIR__ . '/ViewInterface.php';
 require_once __DIR__ . '/../Models/Produto.php';
 require_once __DIR__ . '/../Models/Pedido.php';
 
-class TerminalView
+class TerminalView implements ViewInterface
 {
     public function exibirMenu(): void
     {

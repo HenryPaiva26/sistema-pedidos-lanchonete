@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/src/Services/PedidoService.php';
+require_once __DIR__ . '/src/View/ViewInterface.php';
 require_once __DIR__ . '/src/View/TerminalView.php';
 
 $view    = new TerminalView();
@@ -16,7 +17,7 @@ $cardapio = [
 /** @var Pedido[] $pedidos */
 $pedidos = [];
 
-function escolherPedido(TerminalView $view, array $pedidos): Pedido
+function escolherPedido(ViewInterface $view, array $pedidos): Pedido
 {
     $id = (int) $view->lerOpcao("Número do pedido: ");
     return $pedidos[$id] ?? throw new DomainException("Pedido não encontrado.");
