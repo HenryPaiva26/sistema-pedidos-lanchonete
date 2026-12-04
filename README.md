@@ -11,6 +11,19 @@ Sistema em PHP (orientado a objetos) para registrar pedidos de uma lanchonete. D
 - Cancelar pedido
 - Listar pedidos
 
+## Como executar
+
+1. Instale o PHP 8 ou superior.
+2. Clone o repositório:
+   ```bash
+   git clone https://github.com/HenryPaiva26/sistema-pedidos-lanchonete.git
+   cd sistema-pedidos-lanchonete
+   ```
+3. Execute no terminal:
+   ```bash
+   php index.php
+   ```
+
 ## Tecnologias e ferramentas
 
 - PHP 8+
@@ -20,7 +33,7 @@ Sistema em PHP (orientado a objetos) para registrar pedidos de uma lanchonete. D
 
 ## Estrutura do projeto
 
-```
+
 sistema-pedidos-lanchonete/
 ├── index.php              # ponto de entrada (CLI)
 ├── src/
@@ -31,11 +44,12 @@ sistema-pedidos-lanchonete/
 │   ├── diagramas/         # diagramas UML (PNG + fonte)
 │   └── documentacao.md    # requisitos e regras de negócio
 └── README.md
-```
+
 
 ## Diagramas UML
 
 | Diagrama | Arquivo |
+|---|---|
 | Classes | `docs/diagramas/classes.png` |
 | Sequência (adicionar item ao pedido) | `docs/diagramas/sequencia.png` |
 | Máquina de estados (Pedido) | `docs/diagramas/estados.png` |
