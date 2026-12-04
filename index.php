@@ -16,10 +16,10 @@ $cardapio = [
 /** @var Pedido[] $pedidos */
 $pedidos = [];
 
-function escolherPedido(TerminalView $view, array $pedidos): ?Pedido
+function escolherPedido(TerminalView $view, array $pedidos): Pedido
 {
     $id = (int) $view->lerOpcao("Número do pedido: ");
-    return $pedidos[$id] ?? null;
+    return $pedidos[$id] ?? throw new DomainException("Pedido não encontrado.");
 }
 
 do {
@@ -40,10 +40,6 @@ do {
 
             case '3':
                 $pedido = escolherPedido($view, $pedidos);
-                if ($pedido === null) {
-                    $view->exibirMensagem("Pedido não encontrado.");
-                    break;
-                }
                 $view->exibirCardapio($cardapio);
                 $idProduto = (int) $view->lerOpcao("Número do produto: ");
                 if (!isset($cardapio[$idProduto])) {
@@ -57,20 +53,12 @@ do {
 
             case '4':
                 $pedido = escolherPedido($view, $pedidos);
-                if ($pedido === null) {
-                    $view->exibirMensagem("Pedido não encontrado.");
-                    break;
-                }
                 $service->avancarPedido($pedido);
                 $view->exibirMensagem("Pedido #{$pedido->getId()} agora está: {$pedido->getEstado()}");
                 break;
 
             case '5':
                 $pedido = escolherPedido($view, $pedidos);
-                if ($pedido === null) {
-                    $view->exibirMensagem("Pedido não encontrado.");
-                    break;
-                }
                 $service->cancelarPedido($pedido);
                 $view->exibirMensagem("Pedido #{$pedido->getId()} cancelado.");
                 break;
