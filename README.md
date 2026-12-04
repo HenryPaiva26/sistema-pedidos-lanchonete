@@ -49,4 +49,4 @@ sistema-pedidos-lanchonete/
 
 ## Autores
 
-Henry Paiva e Victor Wergner
+Henry Paiva e Victor Wegner
