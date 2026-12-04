@@ -17,9 +17,23 @@ $cardapio = [
 /** @var Pedido[] $pedidos */
 $pedidos = [];
 
+/**
+ * Lê uma entrada do terminal e garante que ela é um número inteiro.
+ *
+ * @throws InvalidArgumentException se a entrada tiver qualquer caractere que não seja dígito
+ */
+function lerInteiro(ViewInterface $view, string $pergunta): int
+{
+    $entrada = $view->lerOpcao($pergunta);
+    if (!ctype_digit($entrada)) {
+        throw new InvalidArgumentException("Digite apenas números inteiros.");
+    }
+    return (int) $entrada;
+}
+
 function escolherPedido(ViewInterface $view, array $pedidos): Pedido
 {
-    $id = (int) $view->lerOpcao("Número do pedido: ");
+    $id = lerInteiro($view, "Número do pedido: ");
     return $pedidos[$id] ?? throw new DomainException("Pedido não encontrado.");
 }
 
@@ -42,12 +56,12 @@ do {
             case '3':
                 $pedido = escolherPedido($view, $pedidos);
                 $view->exibirCardapio($cardapio);
-                $idProduto = (int) $view->lerOpcao("Número do produto: ");
+                $idProduto = lerInteiro($view, "Número do produto: ");
                 if (!isset($cardapio[$idProduto])) {
                     $view->exibirMensagem("Produto não encontrado.");
                     break;
                 }
-                $qtd = (int) $view->lerOpcao("Quantidade: ");
+                $qtd = lerInteiro($view, "Quantidade: ");
                 $service->adicionarItem($pedido, $cardapio[$idProduto], $qtd);
                 $view->exibirMensagem("Item adicionado.");
                 break;
