@@ -18,9 +18,9 @@ $cardapio = [
 $pedidos = [];
 
 /**
- * Lê uma entrada do terminal e garante que ela é um número inteiro.
- *
- * @throws InvalidArgumentException se a entrada tiver qualquer caractere que não seja dígito
+
+ 
+ * @throws InvalidArgumentException 
  */
 function lerInteiro(ViewInterface $view, string $pergunta): int
 {
